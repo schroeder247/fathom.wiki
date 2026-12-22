@@ -99,7 +99,7 @@ from a variable set, `SnmpTwin` is a served set that follows a stream, `VacmAgen
 
 The data is the stream. What the SDK knows about itself is state that composes like the tree:
 `FathomPollStatus` from a poll, folded by every monitor, answered by the plane and the context. The exporters
-get the BCL's shapes: the meter `Fathom.Snmp.Core`, the activity source `Fathom.Snmp.Core`, the health check `fathom`,
+get the BCL's shapes: a meter and an activity source per package, named after it (`Fathom.Snmp.*`), the health check `fathom`,
 the log categories `Fathom.{Kind}.{path}`.
 
 ## The layers
@@ -132,8 +132,8 @@ holds that.
 | `Fathom.Snmp.Asn` | BER, with `System.Formats.Asn1` as the tests' oracle |
 | `Fathom.Snmp.Wire` | the messages, PDUs, values, targets, USM, TSM and the codecs: what the RFCs say, no shape |
 | `Fathom.Snmp.Core` | the SNMP parts: `SnmpEngine`, the wire's substrate (UDP, TCP, TLS), channels and decorators, the corpus and the standard modules as types (`Fathom.Mibs`), module clients, agents, notifications |
-| `Fathom.Snmp.Hosting` | `AddSnmp`: the configuration graph and its one settling walk, the channel factory, keyed channels and clients, hosted agents and receivers |
-| `Fathom.Snmp.Environment` | `AddFathom` and `FathomContext`: the tree, monitors, the data plane, watches, policies, sinks, discovery, telemetry |
+| `Fathom.Snmp.Hosting` | `AddSnmp`: the configuration graph and its one settling walk, the channel factory, keyed channels and clients, discovery, hosted agents and receivers |
+| `Fathom.Snmp.Environment` | `AddFathom` and `FathomContext`: the tree, monitors, the data plane, watches, policies, sinks, telemetry |
 | `Fathom.Snmp.Configuration` | every source a configuration is read from: `AddYamlFile`, `AddFathomConfiguration` |
 | `Fathom.Snmp.Configuration.Generator` | the source generator that folds every options section into the graph |
 | `Fathom.Snmp.Mib.Generator` | the source generator that fills a `[MibModule("X")]` class from a `.mib` file |
